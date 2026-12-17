@@ -1,0 +1,1000 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>Yusa · Bang Ucha Works — Sistem Spreadsheet</title>
+    <meta
+      name="claude:search"
+      content="Portfolio gelap bergaya neon untuk pembuat sistem berbasis Google Spreadsheet. Tiga karya dengan thumbnail 3D yang bisa diklik: manajemen kopi keliling, sistem pergudangan, dan prediksi skor Premier League. Tipografi raksasa dan gradasi merah, oranye, kuning, biru."
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;800;900&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #07090c;
+        --ink: #f3f6f5;
+        --mut: #8b9794;
+        --line: #ffffff1f;
+        --g: linear-gradient(
+          100deg,
+          #ee1c25,
+          #f7941d 35%,
+          #fbd200 62%,
+          #6ec6f1
+        );
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      @media (prefers-color-scheme: light) {
+        :root:not([data-theme="dark"]) {
+          --bg: #eef2f1;
+          --ink: #0b0f0e;
+          --mut: #55625f;
+          --line: #0b0f0e26;
+        }
+      }
+      :root[data-theme="light"] {
+        --bg: #eef2f1;
+        --ink: #0b0f0e;
+        --mut: #55625f;
+        --line: #0b0f0e26;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          400 16px/1.6 "Space Grotesk",
+          system-ui,
+          sans-serif;
+        overflow-x: hidden;
+        background-image:
+          radial-gradient(
+            600px circle at var(--mx, 50%) var(--my, 20%),
+            #f7941d26,
+            transparent 60%
+          ),
+          linear-gradient(var(--line) 1px, transparent 1px),
+          linear-gradient(90deg, var(--line) 1px, transparent 1px);
+        background-size:
+          auto,
+          64px 64px,
+          64px 64px;
+        background-attachment: fixed;
+      }
+      .w {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 22px 0;
+        font: 700 13px Unbounded;
+      }
+      nav a {
+        color: var(--ink);
+        text-decoration: none;
+      }
+      .dot {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--g);
+        margin-right: 10px;
+        animation: p 2s infinite;
+      }
+      @keyframes p {
+        50% {
+          transform: scale(1.6);
+          opacity: 0.5;
+        }
+      }
+      .hero {
+        padding: 70px 0 40px;
+        position: relative;
+      }
+      .eyebrow {
+        font: 500 13px Unbounded;
+        color: var(--mut);
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+      h1 {
+        font: 900 clamp(46px, 11.5vw, 168px)/0.92 Unbounded;
+        letter-spacing: -0.045em;
+        text-transform: lowercase;
+        margin: 18px 0 26px;
+      }
+      h1 em {
+        font-style: normal;
+        background: var(--g);
+        background-size: 200% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: s 6s linear infinite alternate;
+      }
+      @keyframes s {
+        to {
+          background-position: 100% 0;
+        }
+      }
+      .sub {
+        max-width: 560px;
+        font-size: 18px;
+        color: var(--mut);
+      }
+      .sub b {
+        color: var(--ink);
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1px;
+        background: var(--line);
+        border: 1px solid var(--line);
+        margin-top: 56px;
+      }
+      .stats div {
+        background: var(--bg);
+        padding: 22px;
+      }
+      .stats b {
+        font: 800 clamp(28px, 4vw, 46px) Unbounded;
+        display: block;
+      }
+      .stats span {
+        font-size: 13px;
+        color: var(--mut);
+      }
+      .skl {
+        margin-top: 56px;
+      }
+      .skills {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-top: 16px;
+      }
+      .sk {
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        transition:
+          transform 0.25s,
+          border-color 0.25s;
+      }
+      .sk:hover {
+        transform: translateY(-6px);
+        border-color: var(--mut);
+      }
+      .sk svg {
+        width: 64px;
+        height: 64px;
+      }
+      .sk b {
+        font: 800 16px Unbounded;
+      }
+      .sk span {
+        font-size: 13px;
+        color: var(--mut);
+      }
+      @media (max-width: 860px) {
+        .skills {
+          grid-template-columns: 1fr;
+        }
+      }
+      .mq {
+        border-block: 1px solid var(--line);
+        overflow: hidden;
+        margin-top: 70px;
+        padding: 16px 0;
+        white-space: nowrap;
+      }
+      .mq div {
+        display: inline-block;
+        animation: m 28s linear infinite;
+        font: 800 22px Unbounded;
+        text-transform: lowercase;
+        color: transparent;
+        -webkit-text-stroke: 1px var(--mut);
+      }
+      .mq span {
+        margin: 0 26px;
+      }
+      @keyframes m {
+        to {
+          transform: translateX(-50%);
+        }
+      }
+      .work {
+        display: grid;
+        grid-template-columns: 1fr 1.3fr;
+        gap: 56px;
+        align-items: center;
+        padding: 90px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .work:nth-of-type(even) .info {
+        order: 2;
+      }
+      .num {
+        font: 900 clamp(90px, 15vw, 210px)/0.8 Unbounded;
+        color: transparent;
+        -webkit-text-stroke: 2px var(--mut);
+        opacity: 0.5;
+      }
+      .work h2 {
+        font: 800 clamp(24px, 3.2vw, 40px)/1.1 Unbounded;
+        margin: 14px 0;
+        text-transform: none;
+        letter-spacing: -0.02em;
+      }
+      .work p {
+        color: var(--mut);
+        max-width: 440px;
+      }
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 18px 0 26px;
+      }
+      .tags i {
+        font: 500 12px "Space Grotesk";
+        font-style: normal;
+        border: 1px solid var(--line);
+        padding: 5px 12px;
+        border-radius: 99px;
+      }
+      .btn {
+        display: inline-flex;
+        gap: 10px;
+        align-items: center;
+        font: 800 13px Unbounded;
+        color: #fff;
+        text-decoration: none;
+        background: var(--g);
+        padding: 15px 26px;
+        border-radius: 99px;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+      .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 14px 40px -8px #f7941d99;
+      }
+      .stage {
+        perspective: 1100px;
+        display: block;
+        text-decoration: none;
+      }
+      .win {
+        --rx: 0deg;
+        --ry: 0deg;
+        border-radius: 16px;
+        background: #fff;
+        overflow: hidden;
+        position: relative;
+        border: 1px solid #ffffff33;
+        transform: rotateX(var(--rx)) rotateY(var(--ry));
+        transition:
+          transform 0.15s ease-out,
+          box-shadow 0.3s;
+        box-shadow:
+          0 50px 120px -30px var(--c),
+          0 0 0 1px #0003;
+      }
+      .stage:hover .win {
+        box-shadow:
+          0 60px 140px -20px var(--c),
+          0 0 0 2px var(--c);
+      }
+      .bar {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 10px 14px;
+        background: #eceff1;
+        font: 500 11px "Space Grotesk";
+        color: #555;
+      }
+      .bar i {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #ff5f57;
+      }
+      .bar i:nth-child(2) {
+        background: #febc2e;
+      }
+      .bar i:nth-child(3) {
+        background: #28c840;
+      }
+      .bar span {
+        margin-left: 10px;
+        background: #fff;
+        border-radius: 99px;
+        padding: 2px 14px;
+        flex: 1;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .win svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .win:after {
+        content: "klik untuk membuka ↗";
+        position: absolute;
+        inset: 36px 0 0;
+        display: grid;
+        place-items: center;
+        background: #000a;
+        color: #fff;
+        font: 800 14px Unbounded;
+        opacity: 0;
+        transition: opacity 0.25s;
+      }
+      .stage:hover .win:after,
+      .stage:focus-visible .win:after {
+        opacity: 1;
+      }
+      .win:before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        height: 60px;
+        top: -60px;
+        background: linear-gradient(transparent, #fff4, transparent);
+        animation: sc 4s linear infinite;
+        z-index: 2;
+        pointer-events: none;
+      }
+      @keyframes sc {
+        to {
+          top: 110%;
+        }
+      }
+      .cta {
+        padding: 110px 0 70px;
+        text-align: center;
+      }
+      .cta h2 {
+        font: 900 clamp(38px, 9vw, 120px)/0.95 Unbounded;
+        letter-spacing: -0.04em;
+        text-transform: lowercase;
+        margin-bottom: 34px;
+      }
+      footer {
+        text-align: center;
+        color: var(--mut);
+        font-size: 13px;
+        padding: 0 0 40px;
+      }
+      .rv {
+        opacity: 0;
+        transform: translateY(40px);
+        transition:
+          opacity 0.8s,
+          transform 0.8s;
+      }
+      .rv.on {
+        opacity: 1;
+        transform: none;
+      }
+      @media (max-width: 860px) {
+        .work {
+          grid-template-columns: 1fr;
+          gap: 30px;
+          padding: 60px 0;
+        }
+        .work:nth-of-type(even) .info {
+          order: 0;
+        }
+        .stats {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+        .rv {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="w">
+      <nav>
+        <a href="#"><span class="dot"></span>yusa / bang ucha works</a
+        ><a href="#karya">karya ↓</a>
+      </nav>
+      <header class="hero">
+        <div class="eyebrow">portfolio · google spreadsheet · 2026</div>
+        <h1>spreadsheet<br />yang jadi <em>sistem.</em></h1>
+        <p class="sub">
+          Saya <b>Yusa</b>, Denpasar, Bali. Saya membangun dashboard, gudang,
+          dan model prediksi di atas <b>Google Sheets &amp; Excel</b>: otomatis,
+          rapi, dan langsung dipakai.
+        </p>
+        <div class="skl eyebrow">bidang yang saya kuasai</div>
+        <div class="skills">
+          <div class="sk">
+            <svg viewBox="0 0 64 64" role="img" aria-label="Microsoft Excel">
+              <rect x="14" y="6" width="44" height="52" rx="5" fill="#21a366" />
+              <path
+                d="M36 6h22v14H36zM36 20h22v14H36zM36 34h22v14H36z"
+                fill="#33c481"
+                stroke="#107c41"
+                stroke-width="1.5"
+              />
+              <path d="M36 48h22v10H36z" fill="#185c37" />
+              <rect x="2" y="16" width="34" height="32" rx="5" fill="#107c41" />
+              <path
+                d="M10 24l16 16M26 24L10 40"
+                stroke="#fff"
+                stroke-width="4.5"
+                stroke-linecap="round"
+              /></svg
+            ><b>Microsoft Excel</b
+            ><span>Rumus, dashboard, olah data, WPS Sheet kompatibel</span>
+          </div>
+          <div class="sk">
+            <svg viewBox="0 0 64 64" role="img" aria-label="Google Spreadsheet">
+              <path
+                d="M14 4h26l14 14v38a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4z"
+                fill="#23a566"
+              />
+              <path d="M40 4l14 14H44a4 4 0 0 1-4-4z" fill="#8fd6b0" />
+              <rect x="18" y="28" width="28" height="22" rx="2" fill="#fff" />
+              <path
+                d="M18 35.5h28M18 43h28M30 28v22"
+                stroke="#23a566"
+                stroke-width="2.5"
+              /></svg
+            ><b>Google Spreadsheet</b
+            ><span>Sistem kolaboratif, input harian, laporan otomatis</span>
+          </div>
+          <div class="sk">
+            <svg viewBox="0 0 64 64" role="img" aria-label="Google Apps Script">
+              <rect x="6" y="8" width="52" height="48" rx="10" fill="#4285f4" />
+              <path
+                d="M6 18a10 10 0 0 1 10-10h32a10 10 0 0 1 10 10v2H6z"
+                fill="#1a5fd0"
+              />
+              <circle cx="14" cy="14" r="2.2" fill="#fff" />
+              <circle cx="21" cy="14" r="2.2" fill="#fff" />
+              <circle cx="28" cy="14" r="2.2" fill="#fff" />
+              <path
+                d="M25 29l-9 8 9 8M39 29l9 8-9 8"
+                fill="none"
+                stroke="#fff"
+                stroke-width="4.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M35 27l-6 20"
+                stroke="#fbbc04"
+                stroke-width="4"
+                stroke-linecap="round"
+              /></svg
+            ><b>Google Apps Script</b
+            ><span>Otomasi, sinkron API, ekspor laporan 1-klik</span>
+          </div>
+        </div>
+      </header>
+    </div>
+    <div class="mq">
+      <div>
+        <span>excel</span><span>google sheets</span><span>apps script</span
+        ><span>dashboard</span><span>wms</span><span>poisson</span
+        ><span>laba rugi</span><span>excel</span><span>google sheets</span
+        ><span>apps script</span><span>dashboard</span><span>wms</span
+        ><span>poisson</span><span>laba rugi</span>
+      </div>
+    </div>
+    <main class="w" id="karya">
+      <section class="work rv">
+        <div class="info">
+          <div class="num">01</div>
+          <h2>Kopi Keliling – Merchant Management System</h2>
+          <p>
+            Sistem lengkap untuk 5 armada kopi keliling: penjualan harian, stok
+            bahan baku, biaya, laba rugi otomatis, dashboard KPI, dan laporan
+            PDF A4 siap cetak.
+          </p>
+          <div class="tags">
+            <i>Dashboard KPI</i><i>Laba Rugi</i><i>Inventaris</i
+            ><i>Performa Rider</i>
+          </div>
+          <a
+            class="btn"
+            href="https://docs.google.com/spreadsheets/d/1OWfYEKjvVtQnmNbLzpxxwsfF7FvZGuXPhSHoBseUR9A/edit?gid=0#gid=0"
+            target="_blank"
+            rel="noopener"
+            >buka spreadsheet ↗</a
+          >
+        </div>
+        <a
+          class="stage"
+          href="https://docs.google.com/spreadsheets/d/1OWfYEKjvVtQnmNbLzpxxwsfF7FvZGuXPhSHoBseUR9A/edit?gid=0#gid=0"
+          target="_blank"
+          rel="noopener"
+          aria-label="Buka Kopi Keliling – Merchant Management System"
+          ><div class="win" style="--c: #ee1c2566">
+            <div class="bar">
+              <i></i><i></i><i></i
+              ><span>docs.google.com/spreadsheets/Kopi Keliling – Merc…</span>
+            </div>
+            <svg
+              viewBox="0 0 320 190"
+              role="img"
+              aria-label="Thumbnail dashboard Kopi Keliling"
+            >
+              <rect width="320" height="190" fill="#fff" />
+              <rect width="320" height="24" fill="#4b2e1e" />
+              <text
+                x="10"
+                y="16"
+                font-size="9"
+                font-weight="700"
+                fill="#fff"
+                font-family="sans-serif"
+              >
+                Dashboard Manajemen Kopi Keliling
+              </text>
+              <g font-family="sans-serif">
+                <rect
+                  x="10"
+                  y="34"
+                  width="68"
+                  height="38"
+                  rx="4"
+                  fill="#fdf3e7"
+                />
+                <rect
+                  x="86"
+                  y="34"
+                  width="68"
+                  height="38"
+                  rx="4"
+                  fill="#e8f5e9"
+                />
+                <rect
+                  x="162"
+                  y="34"
+                  width="68"
+                  height="38"
+                  rx="4"
+                  fill="#fdecea"
+                />
+                <rect
+                  x="238"
+                  y="34"
+                  width="72"
+                  height="38"
+                  rx="4"
+                  fill="#e3f2fd"
+                />
+                <text x="16" y="47" font-size="6.5" fill="#777">
+                  Total Omzet
+                </text>
+                <text
+                  x="16"
+                  y="63"
+                  font-size="11"
+                  font-weight="700"
+                  fill="#8a4b1f"
+                >
+                  Rp12,12 jt
+                </text>
+                <text x="92" y="47" font-size="6.5" fill="#777">
+                  Laba Kotor
+                </text>
+                <text
+                  x="92"
+                  y="63"
+                  font-size="11"
+                  font-weight="700"
+                  fill="#2e7d32"
+                >
+                  Rp7,67 jt
+                </text>
+                <text x="168" y="47" font-size="6.5" fill="#777">
+                  Total Biaya
+                </text>
+                <text
+                  x="168"
+                  y="63"
+                  font-size="11"
+                  font-weight="700"
+                  fill="#c62828"
+                >
+                  Rp3,52 jt
+                </text>
+                <text x="244" y="47" font-size="6.5" fill="#777">
+                  Laba Bersih
+                </text>
+                <text
+                  x="244"
+                  y="63"
+                  font-size="11"
+                  font-weight="700"
+                  fill="#1565c0"
+                >
+                  Rp4,16 jt
+                </text>
+              </g>
+              <g fill="#c8864a">
+                <rect x="24" y="106" width="26" height="62" />
+                <rect x="64" y="86" width="26" height="82" fill="#4b2e1e" />
+                <rect x="104" y="114" width="26" height="54" />
+                <rect x="144" y="113" width="26" height="55" />
+                <rect x="184" y="137" width="26" height="31" />
+              </g>
+              <line x1="14" y1="168" x2="220" y2="168" stroke="#bbb" />
+              <text
+                x="12"
+                y="90"
+                font-size="7"
+                fill="#777"
+                font-family="sans-serif"
+              >
+                Cup terjual per rider
+              </text>
+              <g stroke="#ddd">
+                <path
+                  d="M232 90h78M232 102h78M232 114h78M232 126h78M232 138h78M232 150h78M232 162h78"
+                />
+              </g>
+              <rect x="232" y="84" width="78" height="10" fill="#4b2e1e22" />
+            </svg></div
+        ></a>
+      </section>
+      <section class="work rv">
+        <div class="info">
+          <div class="num">02</div>
+          <h2>Sistem Informasi Pergudangan</h2>
+          <p>
+            WMS berbasis spreadsheet: stok FIFO/FEFO, form transaksi scan
+            barcode, denah rak dan utilisasi, stock opname, serta laporan mutasi
+            siap cetak.
+          </p>
+          <div class="tags">
+            <i>FIFO / FEFO</i><i>Scan Barcode</i><i>Denah Rak</i
+            ><i>Stock Opname</i>
+          </div>
+          <a
+            class="btn"
+            href="https://docs.google.com/spreadsheets/d/1olMZ0jx6uWi1yHYmBZv5ik8TcwIBgR-dp6K8W07XnzA/edit?gid=1644860881#gid=1644860881"
+            target="_blank"
+            rel="noopener"
+            >buka spreadsheet ↗</a
+          >
+        </div>
+        <a
+          class="stage"
+          href="https://docs.google.com/spreadsheets/d/1olMZ0jx6uWi1yHYmBZv5ik8TcwIBgR-dp6K8W07XnzA/edit?gid=1644860881#gid=1644860881"
+          target="_blank"
+          rel="noopener"
+          aria-label="Buka Sistem Informasi Pergudangan"
+          ><div class="win" style="--c: #6ec6f166">
+            <div class="bar">
+              <i></i><i></i><i></i
+              ><span>docs.google.com/spreadsheets/Sistem Informasi Per…</span>
+            </div>
+            <svg
+              viewBox="0 0 320 190"
+              role="img"
+              aria-label="Thumbnail dashboard Sistem Informasi Pergudangan"
+            >
+              <rect width="320" height="190" fill="#f3f6fb" />
+              <rect width="320" height="24" fill="#12233d" />
+              <text
+                x="10"
+                y="16"
+                font-size="9"
+                font-weight="700"
+                fill="#fff"
+                font-family="sans-serif"
+              >
+                ◢ BangUcha WMS · Warehouse Overview
+              </text>
+              <g font-family="sans-serif">
+                <rect
+                  x="10"
+                  y="34"
+                  width="120"
+                  height="40"
+                  rx="5"
+                  fill="#fff"
+                />
+                <text x="18" y="47" font-size="6.5" fill="#777">
+                  Total Nilai Stok
+                </text>
+                <text
+                  x="18"
+                  y="64"
+                  font-size="12"
+                  font-weight="700"
+                  fill="#12233d"
+                >
+                  Rp 118.550.000
+                </text>
+                <rect
+                  x="136"
+                  y="34"
+                  width="84"
+                  height="40"
+                  rx="5"
+                  fill="#fff"
+                />
+                <text x="144" y="47" font-size="6.5" fill="#777">
+                  Barang Keluar 30 hari
+                </text>
+                <text
+                  x="144"
+                  y="64"
+                  font-size="12"
+                  font-weight="700"
+                  fill="#1a73e8"
+                >
+                  2.574
+                </text>
+                <rect
+                  x="226"
+                  y="34"
+                  width="84"
+                  height="40"
+                  rx="5"
+                  fill="#fff4e5"
+                />
+                <text x="234" y="47" font-size="6.5" fill="#777">
+                  Perlu Restock
+                </text>
+                <text
+                  x="234"
+                  y="64"
+                  font-size="12"
+                  font-weight="700"
+                  fill="#e65100"
+                >
+                  2 SKU
+                </text>
+              </g>
+              <rect x="10" y="82" width="210" height="98" rx="5" fill="#fff" />
+              <g fill="#1a73e8">
+                <rect x="22" y="146" width="18" height="24" opacity=".5" />
+                <rect x="48" y="130" width="18" height="40" opacity=".5" />
+                <rect x="74" y="148" width="18" height="22" opacity=".5" />
+                <rect x="100" y="92" width="18" height="78" />
+                <rect x="126" y="144" width="18" height="26" opacity=".5" />
+                <rect x="152" y="147" width="18" height="23" opacity=".5" />
+                <rect x="178" y="134" width="18" height="36" opacity=".5" />
+              </g>
+              <rect x="226" y="82" width="84" height="98" rx="5" fill="#fff" />
+              <circle
+                cx="268"
+                cy="125"
+                r="26"
+                fill="none"
+                stroke="#e0e6ee"
+                stroke-width="9"
+              />
+              <circle
+                cx="268"
+                cy="125"
+                r="26"
+                fill="none"
+                stroke="#12233d"
+                stroke-width="9"
+                stroke-dasharray="37 163"
+                transform="rotate(-90 268 125)"
+              />
+              <text
+                x="268"
+                y="129"
+                font-size="11"
+                font-weight="700"
+                text-anchor="middle"
+                fill="#12233d"
+                font-family="sans-serif"
+              >
+                23%
+              </text>
+            </svg>
+          </div></a
+        >
+      </section>
+      <section class="work rv">
+        <div class="info">
+          <div class="num">03</div>
+          <h2>EPL Match Forecast Lab</h2>
+          <p>
+            Prediksi skor Premier League 2026/27 dengan model Poisson +
+            Dixon-Coles, rating disesuaikan kekuatan lawan, evaluasi otomatis,
+            dan sinkron data lewat Apps Script.
+          </p>
+          <div class="tags">
+            <i>Poisson</i><i>Dixon-Coles</i><i>Evaluasi Akurasi</i
+            ><i>Apps Script</i>
+          </div>
+          <a
+            class="btn"
+            href="https://docs.google.com/spreadsheets/d/1EmIdwbG22HXB3XCUQBkBCSKg_CFN7J4NDbatfKIsrS4/edit?gid=602517807#gid=602517807"
+            target="_blank"
+            rel="noopener"
+            >buka spreadsheet ↗</a
+          >
+        </div>
+        <a
+          class="stage"
+          href="https://docs.google.com/spreadsheets/d/1EmIdwbG22HXB3XCUQBkBCSKg_CFN7J4NDbatfKIsrS4/edit?gid=602517807#gid=602517807"
+          target="_blank"
+          rel="noopener"
+          aria-label="Buka EPL Match Forecast Lab"
+          ><div class="win" style="--c: #fbd20066">
+            <div class="bar">
+              <i></i><i></i><i></i
+              ><span>docs.google.com/spreadsheets/EPL Match Forecast L…</span>
+            </div>
+            <svg
+              viewBox="0 0 320 190"
+              role="img"
+              aria-label="Thumbnail prediksi EPL Match Forecast Lab"
+            >
+              <rect width="320" height="190" fill="#fff" />
+              <rect width="320" height="24" fill="#37003c" />
+              <text
+                x="10"
+                y="16"
+                font-size="9"
+                font-weight="700"
+                fill="#fff"
+                font-family="sans-serif"
+              >
+                EPL Match Forecast Lab · Pekan 16
+              </text>
+              <text
+                x="300"
+                y="16"
+                font-size="8"
+                fill="#00ff85"
+                text-anchor="end"
+                font-family="sans-serif"
+              >
+                Poisson + Dixon-Coles
+              </text>
+              <g font-family="sans-serif" font-size="8">
+                <text x="10" y="44" fill="#222">Brentford – Newcastle</text>
+                <text x="10" y="76" fill="#222">Leeds – Fulham</text>
+                <text x="10" y="108" fill="#222">Man City – Hull</text>
+                <text x="10" y="140" fill="#222">Bournemouth – Coventry</text>
+                <text x="10" y="172" fill="#222">Arsenal – Man United</text>
+              </g>
+              <g>
+                <rect x="130" y="34" width="120" height="12" fill="#00c26b" />
+                <rect x="250" y="34" width="28" height="12" fill="#bbb" />
+                <rect x="278" y="34" width="22" height="12" fill="#ee1c25" />
+                <rect x="130" y="66" width="100" height="12" fill="#00c26b" />
+                <rect x="230" y="66" width="38" height="12" fill="#bbb" />
+                <rect x="268" y="66" width="32" height="12" fill="#ee1c25" />
+                <rect x="130" y="98" width="106" height="12" fill="#00c26b" />
+                <rect x="236" y="98" width="32" height="12" fill="#bbb" />
+                <rect x="268" y="98" width="32" height="12" fill="#ee1c25" />
+                <rect x="130" y="130" width="134" height="12" fill="#00c26b" />
+                <rect x="264" y="130" width="22" height="12" fill="#bbb" />
+                <rect x="286" y="130" width="14" height="12" fill="#ee1c25" />
+                <rect x="130" y="162" width="152" height="12" fill="#00c26b" />
+                <rect x="282" y="162" width="10" height="12" fill="#bbb" />
+                <rect x="292" y="162" width="8" height="12" fill="#ee1c25" />
+              </g>
+              <g
+                font-family="sans-serif"
+                font-size="7"
+                fill="#fff"
+                font-weight="700"
+              >
+                <text x="134" y="43">60%</text>
+                <text x="134" y="75">50%</text>
+                <text x="134" y="107">53%</text>
+                <text x="134" y="139">67%</text>
+                <text x="134" y="171">76%</text>
+              </g>
+            </svg>
+          </div></a
+        >
+      </section>
+      <section class="cta rv">
+        <h2>punya data<br />berantakan?</h2>
+        <a
+          class="btn"
+          href="https://wa.me/6285606688426?text=Halo%20Yusa%2C%20saya%20lihat%20portfolio%20Anda%20dan%20ingin%20berdiskusi."
+          target="_blank"
+          rel="noopener"
+          aria-label="Chat WhatsApp Yusa"
+          >ayo ngobrol ↗</a
+        >
+      </section>
+      <footer>© 2026 Yusa · Bang Ucha Works · enamsatutiga@gmail.com</footer>
+    </main>
+    <script>
+      var r = document.documentElement,
+        rm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+      addEventListener("pointermove", function (e) {
+        r.style.setProperty("--mx", e.clientX + "px");
+        r.style.setProperty("--my", e.clientY + "px");
+      });
+      document.body.style.setProperty("--mx", "50%");
+      document.querySelectorAll(".stage").forEach(function (s) {
+        var w = s.querySelector(".win");
+        s.addEventListener("pointermove", function (e) {
+          if (rm) return;
+          var b = s.getBoundingClientRect(),
+            x = (e.clientX - b.left) / b.width - 0.5,
+            y = (e.clientY - b.top) / b.height - 0.5;
+          w.style.setProperty("--ry", x * 14 + "deg");
+          w.style.setProperty("--rx", -y * 12 + "deg");
+        });
+        s.addEventListener("pointerleave", function () {
+          w.style.setProperty("--ry", "0deg");
+          w.style.setProperty("--rx", "0deg");
+        });
+      });
+      var io = new IntersectionObserver(
+        function (es) {
+          es.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            e.target.classList.add("on");
+            if (e.target.dataset.n) {
+              var n = +e.target.dataset.n,
+                t = e.target,
+                i = 0,
+                id = setInterval(function () {
+                  i++;
+                  t.textContent = Math.round((n * i) / 30);
+                  if (i >= 30) clearInterval(id);
+                }, 30);
+            }
+            io.unobserve(e.target);
+          });
+        },
+        { threshold: 0.15 },
+      );
+      document.querySelectorAll(".rv,[data-n]").forEach(function (x) {
+        io.observe(x);
+      });
+    </script>
+  </body>
+</html>
